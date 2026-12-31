@@ -1,0 +1,40 @@
+﻿DrugID,DrugName_in_mapping,ChemicalName_in_CTD,Inference_Score,DirectEvidence_in_CTD
+DB01262,decitabine,Decitabine,121.13,therapeutic
+DB01169,Arsenic trioxide,Arsenic Trioxide,83.23,therapeutic
+DB00997,doxorubicin,Doxorubicin,77.51,marker/mechanism|therapeutic
+DB00755,tretinoin,Tretinoin,75.95,therapeutic
+DB00136,calcitriol,Calcitriol,44.46,therapeutic
+DB00313,Valproic Acid,Valproic Acid,43.61,therapeutic
+DB01234,dexamethasone,Dexamethasone,41.65,therapeutic
+DB02709,resveratrol,Resveratrol,37.84,therapeutic
+DB00188,bortezomib,Bortezomib,37.48,therapeutic
+DB00928,azacitidine,Azacitidine,33.87,therapeutic
+DB00563,methotrexate,Methotrexate,27.76,therapeutic
+DB01229,paclitaxel,Paclitaxel,27.67,therapeutic
+DB00541,vincristine,Vincristine,27.35,therapeutic
+DB08901,ponatinib,ponatinib,26.95,therapeutic
+DB00773,etoposide,Etoposide,26.54,marker/mechanism|therapeutic
+DB00523,Alitretinoin,Alitretinoin,26.33,therapeutic
+DB00328,indomethacin,Indomethacin,24.6,therapeutic
+DB01254,dasatinib,Dasatinib,20.51,therapeutic
+DB01248,docetaxel,Docetaxel,20.07,therapeutic
+DB00694,daunorubicin,Daunorubicin,18.47,therapeutic
+DB00987,cytarabine,Cytarabine,18.47,marker/mechanism|therapeutic
+DB01005,hydroxyurea,Hydroxyurea,18.18,therapeutic
+DB00762,irinotecan,Irinotecan,16.99,therapeutic
+DB00603,medroxyprogesterone acetate,Medroxyprogesterone Acetate,15.1,therapeutic
+DB01073,fludarabine,fludarabine,14.43,therapeutic
+DB00398,sorafenib,Sorafenib,11.6,therapeutic
+DB01204,mitoxantrone,Mitoxantrone,10.85,therapeutic
+DB00242,cladribine,Cladribine,9.91,therapeutic
+DB01177,idarubicin,Idarubicin,8.84,therapeutic
+DB01041,Thalidomide,Thalidomide,7.14,therapeutic
+DB04865,homoharringtonine,Homoharringtonine,5.28,therapeutic
+DB00437,allopurinol,Allopurinol,5.17,therapeutic
+DB00276,amsacrine,Amsacrine,4.77,therapeutic
+DB01033,mercaptopurine,Mercaptopurine,4.45,therapeutic
+DB00635,prednisone,Prednisone,3.17,therapeutic
+DB00860,prednisolone,Prednisolone,3.11,therapeutic
+DB01393,bezafibrate,Bezafibrate,2.71,therapeutic
+DB00352,thioguanine,Thioguanine,,therapeutic
+DB01188,ciclopirox,Ciclopirox,,therapeutic
