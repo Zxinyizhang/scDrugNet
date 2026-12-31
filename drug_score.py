@@ -1,20 +1,3 @@
-#--------R得到的细胞通讯强度文件转换格式-------------
-import pandas as pd
-
-# 读取 cellchat_weight_matrix.csv 文件
-comm_df = pd.read_csv("AML/cellchat_weight_matrix.csv", index_col=0)
-
-# 使用 melt 将矩阵转换为三列：Sender, Target, weight
-comm_long_df = comm_df.reset_index().melt(id_vars=['index'], var_name='Target', value_name='weight')
-comm_long_df.rename(columns={'index': 'Sender'}, inplace=True)
-
-# 保存为新的csv文件
-comm_long_df.to_csv("AML/cellchat_long_format.csv", index=False)
-
-# 显示转换后的数据
-comm_long_df.head()
-
-
 import pandas as pd
 import numpy as np
 
