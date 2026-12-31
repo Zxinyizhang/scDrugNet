@@ -1,6 +1,6 @@
 from .node_to_node import NodeToNode
 from .drug_to_protein import DrugToProtein
-from .indication_to_protein import IndicationToProtein
+from .cellgroup_to_protein import CellgroupToProtein
 from .protein_to_protein import ProteinToProtein
 from .protein_to_biological_function import ProteinToBiologicalFunction
 from .biological_function_to_biological_function import BiologicalFunctionToBiologicalFunction
@@ -12,7 +12,7 @@ import scipy
 import pickle
 
 DRUG = "drug"
-INDICATION = "indication"
+CELLGROUP = "cellgroup"
 PROTEIN = "protein"
 BIOLOGICAL_FUNCTION = "biological_function"
 UP_BIOLOGICAL_FUNCTION = "up_biological_function"
@@ -20,15 +20,15 @@ DOWN_BIOLOGICAL_FUNCTION = "down_biological_function"
 WEIGHT = "weight"
 
 DRUG_PROTEIN = "drug-protein"
-INDICATION_PROTEIN = "indication-protein"
+CELLGROUP_PROTEIN = "cellgroup-protein"
 PROTEIN_PROTEIN = "protein-protein"
 PROTEIN_BIOLOGICAL_FUNCTION = "protein-biological_function"
 BIOLOGICAL_FUNCTION_BIOLOGICAL_FUNCTION = "biological_function-biological_function"
 
 class MSI():
-	def __init__(self, nodes = [DRUG, INDICATION, PROTEIN, BIOLOGICAL_FUNCTION], edges = [DRUG_PROTEIN, INDICATION_PROTEIN, PROTEIN_PROTEIN, PROTEIN_BIOLOGICAL_FUNCTION, BIOLOGICAL_FUNCTION_BIOLOGICAL_FUNCTION], 
+	def __init__(self, nodes = [DRUG, CELLGROUP, PROTEIN, BIOLOGICAL_FUNCTION], edges = [DRUG_PROTEIN, CELLGROUP_PROTEIN, PROTEIN_PROTEIN, PROTEIN_BIOLOGICAL_FUNCTION, BIOLOGICAL_FUNCTION_BIOLOGICAL_FUNCTION], 
 	drug2protein_file_path = "data/1_drug_to_protein.tsv", drug2protein_directed = False, 
-	indication2protein_file_path = "Pan_cancer/2_indication_to_protein_converted.tsv", indication2protein_directed = False, protein2protein_file_path = "data/3_protein_to_protein.tsv", 
+	cellgroup2protein_file_path = "Pan_cancer/2_cellgroup_to_protein_converted.tsv", cellgroup2protein_directed = False, protein2protein_file_path = "data/3_protein_to_protein.tsv", 
 	protein2protein_directed = False, protein2biological_function_file_path = "data/4_protein_to_biological_function.tsv", protein2biological_function_directed = False, 
 	biological_function2biological_function_file_path = "data/5_biological_function_to_biological_function.tsv", biological_function2biological_function_directed = True):
 		# Parameters
@@ -37,14 +37,14 @@ class MSI():
 
 		# File paths
 		self.drug2protein_file_path = drug2protein_file_path
-		self.indication2protein_file_path = indication2protein_file_path
+		self.cellgroup2protein_file_path = cellgroup2protein_file_path
 		self.protein2protein_file_path = protein2protein_file_path
 		self.protein2biological_function_file_path = protein2biological_function_file_path
 		self.biological_function2biological_function_file_path = biological_function2biological_function_file_path
 
 		# Directed
 		self.drug2protein_directed = drug2protein_directed
-		self.indication2protein_directed = indication2protein_directed
+		self.cellgroup2protein_directed = cellgroup2protein_directed
 		self.protein2protein_directed = protein2protein_directed
 		self.protein2biological_function_directed = protein2biological_function_directed
 		self.biological_function2biological_function_directed = biological_function2biological_function_directed
@@ -103,9 +103,9 @@ class MSI():
 			self.components["drug_to_protein"] = DrugToProtein(self.drug2protein_directed, self.drug2protein_file_path)
 			self.add_edges(self.components["drug_to_protein"].edge_list, DRUG, PROTEIN)
 
-		if (INDICATION in self.nodes) and (INDICATION_PROTEIN in self.edges):
-			self.components["indication_to_protein"] = IndicationToProtein(self.indication2protein_directed, self.indication2protein_file_path)
-			self.add_edges(self.components["indication_to_protein"].edge_list, INDICATION, PROTEIN)
+		if (CELLGROUP in self.nodes) and (CELLGROUP_PROTEIN in self.edges):
+			self.components["cellgroup_to_protein"] = CellgroupToProtein(self.cellgroup2protein_directed, self.cellgroup2protein_file_path)
+			self.add_edges(self.components["cellgroup_to_protein"].edge_list, CELLGROUP, PROTEIN)
 
 		if (PROTEIN in self.nodes) and (PROTEIN_PROTEIN in self.edges):
 			self.components["protein_to_protein"] = ProteinToProtein(self.protein2protein_directed, self.protein2protein_file_path)
@@ -163,18 +163,18 @@ class MSI():
 	def load_drugs_in_graph(self):
 		self.drugs_in_graph = list(self.type2nodes[DRUG])
 
-	def load_indications_in_graph(self):
-		self.indications_in_graph = list(self.type2nodes[INDICATION])
+	def load_cellgroups_in_graph(self):
+		self.cellgroups_in_graph = list(self.type2nodes[CELLGROUP])
 	
-	def load_drug_or_indication2proteins(self):
-		drug_or_indication2proteins = dict.fromkeys(self.drugs_in_graph + self.indications_in_graph)
+	def load_drug_or_cellgroup2proteins(self):
+		drug_or_cellgroup2proteins = dict.fromkeys(self.drugs_in_graph + self.cellgroups_in_graph)
 		for drug in self.drugs_in_graph:
 			assert(not(nx.is_directed(self.components["drug_to_protein"].graph)))
-			drug_or_indication2proteins[drug] = set(self.components["drug_to_protein"].graph.neighbors(drug))
-		for indication in self.indications_in_graph:
-			assert(not(nx.is_directed(self.components["indication_to_protein"].graph)))
-			drug_or_indication2proteins[indication] = set(self.components["indication_to_protein"].graph.neighbors(indication))
-		self.drug_or_indication2proteins = drug_or_indication2proteins
+			drug_or_cellgroup2proteins[drug] = set(self.components["drug_to_protein"].graph.neighbors(drug))
+		for cellgroup in self.cellgroups_in_graph:
+			assert(not(nx.is_directed(self.components["cellgroup_to_protein"].graph)))
+			drug_or_cellgroup2proteins[cellgroup] = set(self.components["cellgroup_to_protein"].graph.neighbors(cellgroup))
+		self.drug_or_cellgroup2proteins = drug_or_cellgroup2proteins
 
 	def load(self):
 		self.load_graph()
@@ -184,8 +184,8 @@ class MSI():
 		self.load_node2name()
 		self.load_name2node()
 		self.load_drugs_in_graph()
-		self.load_indications_in_graph()
-		self.load_drug_or_indication2proteins()
+		self.load_cellgroups_in_graph()
+		self.load_drug_or_cellgroup2proteins()
 
 	# def check_inconsistencies(self, dict_list):
 	# 	"""

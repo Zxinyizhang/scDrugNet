@@ -1,0 +1,199 @@
+node_1	node_2	node_1_type	node_2_type	node_1_name	node_2_name
+C1	3501	cellgroup	protein	Malignant cells	IGHG2
+C1	9235	cellgroup	protein	Malignant cells	IL32
+C1	608	cellgroup	protein	Malignant cells	TNFRSF17
+C1	3048	cellgroup	protein	Malignant cells	HBG2
+C1	212	cellgroup	protein	Malignant cells	ALAS2
+C1	3040	cellgroup	protein	Malignant cells	HBA2
+C1	917	cellgroup	protein	Malignant cells	CD3G
+C1	3039	cellgroup	protein	Malignant cells	HBA1
+C1	2993	cellgroup	protein	Malignant cells	GYPA
+C1	126306	cellgroup	protein	Malignant cells	JSRP1
+C1	3824	cellgroup	protein	Malignant cells	KLRD1
+C1	3001	cellgroup	protein	Malignant cells	GZMA
+C1	56961	cellgroup	protein	Malignant cells	SHD
+C1	51327	cellgroup	protein	Malignant cells	AHSP
+C1	3539	cellgroup	protein	Malignant cells	IGLC3
+C1	10874	cellgroup	protein	Malignant cells	NMU
+C1	3043	cellgroup	protein	Malignant cells	HBB
+C10	4495	cellgroup	protein	patient22	MT1G
+C10	5740	cellgroup	protein	patient22	PTGIS
+C10	84858	cellgroup	protein	patient22	ZNF503
+C10	5168	cellgroup	protein	patient22	ENPP2
+C10	9099	cellgroup	protein	patient22	USP2
+C10	29968	cellgroup	protein	patient22	PSAT1
+C10	7380	cellgroup	protein	patient22	UPK3A
+C10	51280	cellgroup	protein	patient22	GOLM1
+C10	648791	cellgroup	protein	patient22	PPP1R3G
+C10	51083	cellgroup	protein	patient22	GAL
+C10	116729	cellgroup	protein	patient22	PPP1R27
+C10	11135	cellgroup	protein	patient22	CDC42EP1
+C10	253650	cellgroup	protein	patient22	ANKRD18A
+C10	9638	cellgroup	protein	patient22	FEZ1
+C10	445	cellgroup	protein	patient22	ASS1
+C10	4608	cellgroup	protein	patient22	MYBPH
+C10	8825	cellgroup	protein	patient22	LIN7A
+C11	23138	cellgroup	protein	patient20	N4BP3
+C11	6004	cellgroup	protein	patient20	RGS16
+C11	129807	cellgroup	protein	patient20	NEU4
+C11	5154	cellgroup	protein	patient20	PDGFA
+C11	6385	cellgroup	protein	patient20	SDC4
+C11	3656	cellgroup	protein	patient20	IRAK2
+C11	7127	cellgroup	protein	patient20	TNFAIP2
+C11	1889	cellgroup	protein	patient20	ECE1
+C11	4071	cellgroup	protein	patient20	TM4SF1
+C11	7124	cellgroup	protein	patient20	TNF
+C11	4072	cellgroup	protein	patient20	EPCAM
+C11	1850	cellgroup	protein	patient20	DUSP8
+C11	3576	cellgroup	protein	patient20	CXCL8
+C11	4088	cellgroup	protein	patient20	SMAD3
+C11	51733	cellgroup	protein	patient20	UPB1
+C11	7293	cellgroup	protein	patient20	TNFRSF4
+C11	4791	cellgroup	protein	patient20	NFKB2
+C11	26051	cellgroup	protein	patient20	PPP1R16B
+C11	8870	cellgroup	protein	patient20	IER3
+C11	1824	cellgroup	protein	patient20	DSC2
+C12	50804	cellgroup	protein	patient21	MYEF2
+C12	930	cellgroup	protein	patient21	CD19
+C12	116448	cellgroup	protein	patient21	OLIG1
+C12	100128252	cellgroup	protein	patient21	ZNF667-AS1
+C12	915	cellgroup	protein	patient21	CD3D
+C12	7535	cellgroup	protein	patient21	ZAP70
+C12	1466	cellgroup	protein	patient21	CSRP2
+C12	201181	cellgroup	protein	patient21	ZNF385C
+C12	10223	cellgroup	protein	patient21	GPA33
+C12	27306	cellgroup	protein	patient21	HPGDS
+C12	56961	cellgroup	protein	patient21	SHD
+C12	57575	cellgroup	protein	patient21	PCDH10
+C12	10720	cellgroup	protein	patient21	UGT2B11
+C12	7200	cellgroup	protein	patient21	TRH
+C12	126259	cellgroup	protein	patient21	TMIGD2
+C12	283229	cellgroup	protein	patient21	CRACR2B
+C2	759	cellgroup	protein	Erythrocytes	CA1
+C2	10874	cellgroup	protein	Erythrocytes	NMU
+C2	51327	cellgroup	protein	Erythrocytes	AHSP
+C2	2993	cellgroup	protein	Erythrocytes	GYPA
+C2	5313	cellgroup	protein	Erythrocytes	PKLR
+C2	3048	cellgroup	protein	Erythrocytes	HBG2
+C2	3043	cellgroup	protein	Erythrocytes	HBB
+C2	212	cellgroup	protein	Erythrocytes	ALAS2
+C2	3039	cellgroup	protein	Erythrocytes	HBA1
+C2	439996	cellgroup	protein	Erythrocytes	IFIT1B
+C2	6521	cellgroup	protein	Erythrocytes	SLC4A1
+C2	2038	cellgroup	protein	Erythrocytes	EPB42
+C2	8991	cellgroup	protein	Erythrocytes	SELENBP1
+C2	55220	cellgroup	protein	Erythrocytes	KLHDC8A
+C2	3040	cellgroup	protein	Erythrocytes	HBA2
+C3	6279	cellgroup	protein	NK cells	S100A8
+C3	5168	cellgroup	protein	NK cells	ENPP2
+C3	9437	cellgroup	protein	NK cells	NCR1
+C3	351	cellgroup	protein	NK cells	APP
+C3	10578	cellgroup	protein	NK cells	GNLY
+C3	3811	cellgroup	protein	NK cells	KIR3DL1
+C3	51348	cellgroup	protein	NK cells	KLRF1
+C3	3821	cellgroup	protein	NK cells	KLRC1
+C3	3002	cellgroup	protein	NK cells	GZMB
+C3	3802	cellgroup	protein	NK cells	KIR2DL1
+C3	64499	cellgroup	protein	NK cells	TPSB2
+C3	9172	cellgroup	protein	NK cells	MYOM2
+C3	53637	cellgroup	protein	NK cells	S1PR5
+C3	3804	cellgroup	protein	NK cells	KIR2DL3
+C3	201181	cellgroup	protein	NK cells	ZNF385C
+C3	83888	cellgroup	protein	NK cells	FGFBP2
+C3	28959	cellgroup	protein	NK cells	TMEM176B
+C3	7127	cellgroup	protein	NK cells	TNFAIP2
+C4	84858	cellgroup	protein	CD8+ T cells	ZNF503
+C4	116729	cellgroup	protein	CD8+ T cells	PPP1R27
+C4	7127	cellgroup	protein	CD8+ T cells	TNFAIP2
+C4	56961	cellgroup	protein	CD8+ T cells	SHD
+C4	201181	cellgroup	protein	CD8+ T cells	ZNF385C
+C4	2219	cellgroup	protein	CD8+ T cells	FCN1
+C4	5328	cellgroup	protein	CD8+ T cells	PLAU
+C4	6708	cellgroup	protein	CD8+ T cells	SPTA1
+C4	11006	cellgroup	protein	CD8+ T cells	LILRB4
+C4	91937	cellgroup	protein	CD8+ T cells	TIMD4
+C4	7412	cellgroup	protein	CD8+ T cells	VCAM1
+C4	64499	cellgroup	protein	CD8+ T cells	TPSB2
+C4	7200	cellgroup	protein	CD8+ T cells	TRH
+C4	3003	cellgroup	protein	CD8+ T cells	GZMK
+C4	23532	cellgroup	protein	CD8+ T cells	PRAME
+C4	3176	cellgroup	protein	CD8+ T cells	HNMT
+C5	28439	cellgroup	protein	B cells	IGHV3-30
+C5	28834	cellgroup	protein	B cells	IGLC7
+C5	28908	cellgroup	protein	B cells	IGKV4-1
+C5	3494	cellgroup	protein	B cells	IGHA2
+C5	28442	cellgroup	protein	B cells	IGHV3-23
+C5	3514	cellgroup	protein	B cells	IGKC
+C5	608	cellgroup	protein	B cells	TNFRSF17
+C5	3503	cellgroup	protein	B cells	IGHG4
+C5	126306	cellgroup	protein	B cells	JSRP1
+C5	6382	cellgroup	protein	B cells	SDC1
+C5	28299	cellgroup	protein	B cells	IGKV1-5
+C5	83416	cellgroup	protein	B cells	FCRL5
+C5	28815	cellgroup	protein	B cells	IGLV2-14
+C5	3501	cellgroup	protein	B cells	IGHG2
+C6	10661	cellgroup	protein	CD4+ T cells	KLF1
+C6	54504	cellgroup	protein	CD4+ T cells	CPVL
+C6	126364	cellgroup	protein	CD4+ T cells	LRRC25
+C6	54674	cellgroup	protein	CD4+ T cells	LRRN3
+C6	54210	cellgroup	protein	CD4+ T cells	TREM1
+C6	122953	cellgroup	protein	CD4+ T cells	JDP2
+C6	4082	cellgroup	protein	CD4+ T cells	MARCKS
+C6	84858	cellgroup	protein	CD4+ T cells	ZNF503
+C6	6279	cellgroup	protein	CD4+ T cells	S100A8
+C6	129807	cellgroup	protein	CD4+ T cells	NEU4
+C6	128553	cellgroup	protein	CD4+ T cells	TSHZ2
+C6	7177	cellgroup	protein	CD4+ T cells	TPSAB1
+C6	2219	cellgroup	protein	CD4+ T cells	FCN1
+C6	7127	cellgroup	protein	CD4+ T cells	TNFAIP2
+C6	5328	cellgroup	protein	CD4+ T cells	PLAU
+C6	58475	cellgroup	protein	CD4+ T cells	MS4A7
+C7	2791	cellgroup	protein	patient4	GNG11
+C7	6446	cellgroup	protein	patient4	SGK1
+C7	23176	cellgroup	protein	patient4	SEPT8
+C7	4094	cellgroup	protein	patient4	MAF
+C7	57476	cellgroup	protein	patient4	GRAMD1B
+C7	8349	cellgroup	protein	patient4	HIST2H2BE
+C7	2308	cellgroup	protein	patient4	FOXO1
+C7	2162	cellgroup	protein	patient4	F13A1
+C7	11031	cellgroup	protein	patient4	RAB31
+C7	8970	cellgroup	protein	patient4	HIST1H2BJ
+C7	55740	cellgroup	protein	patient4	ENAH
+C7	3005	cellgroup	protein	patient4	H1F0
+C7	59350	cellgroup	protein	patient4	RXFP1
+C7	9576	cellgroup	protein	patient4	SPAG6
+C7	256646	cellgroup	protein	patient4	NUTM1
+C7	3162	cellgroup	protein	patient4	HMOX1
+C8	3219	cellgroup	protein	patient5	HOXB9
+C8	3218	cellgroup	protein	patient5	HOXB8
+C8	8842	cellgroup	protein	patient5	PROM1
+C8	3502	cellgroup	protein	patient5	IGHG3
+C8	3500	cellgroup	protein	patient5	IGHG1
+C8	25925	cellgroup	protein	patient5	ZNF521
+C8	3538	cellgroup	protein	patient5	IGLC2
+C8	10418	cellgroup	protein	patient5	SPON1
+C8	10267	cellgroup	protein	patient5	RAMP1
+C8	3539	cellgroup	protein	patient5	IGLC3
+C8	759	cellgroup	protein	patient5	CA1
+C8	79750	cellgroup	protein	patient5	ZNF385D
+C8	374	cellgroup	protein	patient5	AREG
+C8	3503	cellgroup	protein	patient5	IGHG4
+C8	3514	cellgroup	protein	patient5	IGKC
+C8	22806	cellgroup	protein	patient5	IKZF3
+C8	246777	cellgroup	protein	patient5	SPESP1
+C9	80775	cellgroup	protein	patient17	TMEM177
+C9	26289	cellgroup	protein	patient17	AK5
+C9	6346	cellgroup	protein	patient17	CCL1
+C9	474384	cellgroup	protein	patient17	F8A3
+C9	25825	cellgroup	protein	patient17	BACE2
+C9	285	cellgroup	protein	patient17	ANGPT2
+C9	89796	cellgroup	protein	patient17	NAV1
+C9	80832	cellgroup	protein	patient17	APOL4
+C9	4628	cellgroup	protein	patient17	MYH10
+C9	29760	cellgroup	protein	patient17	BLNK
+C9	26240	cellgroup	protein	patient17	FAM50B
+C9	79626	cellgroup	protein	patient17	TNFAIP8L2
+C9	199777	cellgroup	protein	patient17	ZNF626
+C9	5152	cellgroup	protein	patient17	PDE9A
+C9	4188	cellgroup	protein	patient17	MDFI
+C9	9808	cellgroup	protein	patient17	KIAA0087

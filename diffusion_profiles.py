@@ -26,22 +26,22 @@ class DiffusionProfiles():
 			assert(False)
 		self.initial_M = M
 
-	def convert_M_to_make_all_drugs_indications_sinks_except_selected(self, msi, selected_drugs_and_indications):
+	def convert_M_to_make_all_drugs_cellgroups_sinks_except_selected(self, msi, selected_drugs_and_cellgroups):
 		reconstructed_M = copy.deepcopy(self.initial_M)
 
-		# Delete edges INTO selected drugs and indications
-		for drug_or_indication in selected_drugs_and_indications:
-			proteins_pointing_to_selected_drug_or_indication = msi.drug_or_indication2proteins[drug_or_indication]
-			idxs_to_remove_in_edges = [msi.node2idx[protein] for protein in proteins_pointing_to_selected_drug_or_indication]
-			reconstructed_M[idxs_to_remove_in_edges, msi.node2idx[drug_or_indication]] = 0
+		# Delete edges INTO selected drugs and cellgroups
+		for drug_or_cellgroup in selected_drugs_and_cellgroups:
+			proteins_pointing_to_selected_drug_or_cellgroup = msi.drug_or_cellgroup2proteins[drug_or_cellgroup]
+			idxs_to_remove_in_edges = [msi.node2idx[protein] for protein in proteins_pointing_to_selected_drug_or_cellgroup]
+			reconstructed_M[idxs_to_remove_in_edges, msi.node2idx[drug_or_cellgroup]] = 0
 
-		# Delete edges OUT of nonselected drugs and indications
+		# Delete edges OUT of nonselected drugs and cellgroups
 		idxs_to_remove_out_edges = []
-		for drug_or_indication in msi.drugs_in_graph + msi.indications_in_graph:
-			if not(drug_or_indication in selected_drugs_and_indications):
-				proteins_drug_or_indication_points_to = msi.drug_or_indication2proteins[drug_or_indication]
-				for protein in proteins_drug_or_indication_points_to:
-					idxs_to_remove_out_edges.append((msi.node2idx[drug_or_indication], msi.node2idx[protein]))
+		for drug_or_cellgroup in msi.drugs_in_graph + msi.cellgroups_in_graph:
+			if not(drug_or_cellgroup in selected_drugs_and_cellgroups):
+				proteins_drug_or_cellgroup_points_to = msi.drug_or_cellgroup2proteins[drug_or_cellgroup]
+				for protein in proteins_drug_or_cellgroup_points_to:
+					idxs_to_remove_out_edges.append((msi.node2idx[drug_or_cellgroup], msi.node2idx[protein]))
 		i, j = zip(*idxs_to_remove_out_edges)
 		reconstructed_M[i, j] = 0.0
 		return reconstructed_M
@@ -92,22 +92,22 @@ class DiffusionProfiles():
 	def clean_file_name(self, file_name):
 		return "".join([c for c in file_name if c.isalpha() or c.isdigit() or c==' ' or c =="_"]).rstrip()
 
-	def save_diffusion_profile(self, diffusion_profile, selected_drug_or_indication):
-		f = os.path.join(self.save_load_file_path, self.clean_file_name(selected_drug_or_indication) + "_p_visit_array.npy")
+	def save_diffusion_profile(self, diffusion_profile, selected_drug_or_cellgroup):
+		f = os.path.join(self.save_load_file_path, self.clean_file_name(selected_drug_or_cellgroup) + "_p_visit_array.npy")
 		np.save(f, diffusion_profile)
 
-	def calculate_diffusion_profile_batch(self, msi, selected_drugs_and_indications_batch):
-		for selected_drugs_and_indications in selected_drugs_and_indications_batch:
-			self.calculate_diffusion_profile(msi, selected_drugs_and_indications)    		
+	def calculate_diffusion_profile_batch(self, msi, selected_drugs_and_cellgroups_batch):
+		for selected_drugs_and_cellgroups in selected_drugs_and_cellgroups_batch:
+			self.calculate_diffusion_profile(msi, selected_drugs_and_cellgroups)    		
 
-	def calculate_diffusion_profile(self, msi, selected_drugs_and_indications):
-		assert(len(selected_drugs_and_indications) == 1) # Not enabling functionality to run from multiple
-		selected_drug_or_indication = selected_drugs_and_indications[0]
-		M = self.convert_M_to_make_all_drugs_indications_sinks_except_selected(msi, selected_drugs_and_indications)
+	def calculate_diffusion_profile(self, msi, selected_drugs_and_cellgroups):
+		assert(len(selected_drugs_and_cellgroups) == 1) # Not enabling functionality to run from multiple
+		selected_drug_or_cellgroup = selected_drugs_and_cellgroups[0]
+		M = self.convert_M_to_make_all_drugs_cellgroups_sinks_except_selected(msi, selected_drugs_and_cellgroups)
 		M, S = self.refine_M_S(M)
-		per_dict = self.get_personalization_dictionary(selected_drugs_and_indications, msi.nodelist)
+		per_dict = self.get_personalization_dictionary(selected_drugs_and_cellgroups, msi.nodelist)
 		diffusion_profile = self.power_iteration(M, S, msi.nodelist, per_dict)
-		self.save_diffusion_profile(diffusion_profile, selected_drug_or_indication)
+		self.save_diffusion_profile(diffusion_profile, selected_drug_or_cellgroup)
 
 	def batch_list(self, list_, batch_size = None, num_cores = None):
 		if batch_size == float('inf'):
@@ -130,7 +130,7 @@ class DiffusionProfiles():
 
 		# Prepare to run power iteration in parallel
 		self.get_initial_M(msi)
-		computation_list = [[i] for i in msi.drugs_in_graph + msi.indications_in_graph]
+		computation_list = [[i] for i in msi.drugs_in_graph + msi.cellgroups_in_graph]
 
 		# Run power iteration in parallel
 		computation_list_batches = self.batch_list(computation_list, num_cores = self.num_cores)
@@ -154,16 +154,16 @@ class DiffusionProfiles():
 			proc.join()
 			proc.terminate()
 
-	def load_diffusion_profiles(self, drugs_and_indications):
+	def load_diffusion_profiles(self, drugs_and_cellgroups):
 		assert(not(self.save_load_file_path is None))
 
 		# Load diffusion profiles
-		drug_or_indication2diffusion_profile = dict()
-		for drug_or_indication in drugs_and_indications:
-			file_path = os.path.join(self.save_load_file_path, self.clean_file_name(drug_or_indication) + "_p_visit_array.npy")
+		drug_or_cellgroup2diffusion_profile = dict()
+		for drug_or_cellgroup in drugs_and_cellgroups:
+			file_path = os.path.join(self.save_load_file_path, self.clean_file_name(drug_or_cellgroup) + "_p_visit_array.npy")
 			if (os.path.exists(file_path)):
 				diffusion_profile = np.load(file_path)
-				drug_or_indication2diffusion_profile[drug_or_indication] = diffusion_profile
+				drug_or_cellgroup2diffusion_profile[drug_or_cellgroup] = diffusion_profile
 			else:
-				print("Loading failed at " + str(drug_or_indication) + " | " + str(file_path))
-		self.drug_or_indication2diffusion_profile = drug_or_indication2diffusion_profile
+				print("Loading failed at " + str(drug_or_cellgroup) + " | " + str(file_path))
+		self.drug_or_cellgroup2diffusion_profile = drug_or_cellgroup2diffusion_profile

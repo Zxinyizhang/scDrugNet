@@ -11,9 +11,9 @@ from sklearn.metrics.pairwise import cosine_similarity
 def load_diffusion_profiles(file_path):
     diffusion_profiles = {}
     drugs = []
-    indications = []
+    cellgroups = []
 
-    indication_pattern = re.compile(r"^C\d+")
+    cellgroup_pattern = re.compile(r"^C\d+")
 
     for filename in os.listdir(file_path):
         if filename.endswith("_p_visit_array.npy"):
@@ -21,14 +21,14 @@ def load_diffusion_profiles(file_path):
             profile = np.load(os.path.join(file_path, filename))
             diffusion_profiles[name] = profile
 
-            if indication_pattern.match(name):
-                indications.append(name)
+            if cellgroup_pattern.match(name):
+                cellgroups.append(name)
             else:
                 drugs.append(name)
 
     drugs.sort()
-    indications.sort(key=lambda x: int(x[1:]) if x[1:].isdigit() else 10**9)
-    return diffusion_profiles, drugs, indications
+    cellgroups.sort(key=lambda x: int(x[1:]) if x[1:].isdigit() else 10**9)
+    return diffusion_profiles, drugs, cellgroups
 
 # -----------------------------
 # Load node2idx
@@ -63,17 +63,17 @@ def map_node_to_idx(node, node2idx):
 # -----------------------------
 # Build seed/target idx maps from TSVs
 # -----------------------------
-def build_cell_seeds_from_tsv(indication_to_protein_tsv, node2idx):
+def build_cell_seeds_from_tsv(cellgroup_to_protein_tsv, node2idx):
     """
     TSV columns:
     node_1: C1/C2...
     node_2: protein node id (numeric)
-    node_1_type: indication
+    node_1_type: cellgroup
     node_2_type: protein
     node_1_name: cell type name e.g. Malignant cells / pDCs
     node_2_name: gene/protein symbol
     """
-    df = pd.read_csv(indication_to_protein_tsv, sep="\t")
+    df = pd.read_csv(cellgroup_to_protein_tsv, sep="\t")
     df = df[df["node_2_type"] == "protein"].copy()
 
     cell2idx_list = {}
@@ -163,7 +163,7 @@ def compute_proximity(drug_vec, cell_vec, drug_target_idx, cell_seed_idx):
 # -----------------------------
 # Main compute
 # -----------------------------
-def calculate_all_metrics(diffusion_profiles, drugs, indications,
+def calculate_all_metrics(diffusion_profiles, drugs, cellgroups,
                           drug2targets_idx, cell2seeds_idx,
                           use_spearman=True):
     results = []
@@ -175,7 +175,7 @@ def calculate_all_metrics(diffusion_profiles, drugs, indications,
 
         drug_target_idx = drug2targets_idx.get(drug, [])
 
-        for cell in indications:
+        for cell in cellgroups:
             cell_vec = diffusion_profiles.get(cell)
             if cell_vec is None:
                 continue
@@ -183,7 +183,7 @@ def calculate_all_metrics(diffusion_profiles, drugs, indications,
             # dimension check
             if drug_vec.shape[0] != cell_vec.shape[0]:
                 results.append({
-                    "Drug": drug, "Indication": cell,
+                    "Drug": drug, "Cellgroup": cell,
                     "Cosine": None, "Neg_L1": None, "Neg_L2": None,
                     "Neg_Canberra": None, "Pearson": None, "Spearman": None,
                     "P_cell_to_drug": None, "P_drug_to_cell": None, "P_sym": None,
@@ -219,7 +219,7 @@ def calculate_all_metrics(diffusion_profiles, drugs, indications,
                 note += "No cell seeds from TSV; "
 
             results.append({
-                "Drug": drug, "Indication": cell,
+                "Drug": drug, "Cellgroup": cell,
                 "Cosine": cos,
                 "Neg_L1": neg_l1,
                 "Neg_L2": neg_l2,
@@ -250,12 +250,12 @@ def save_results(results, output_dir, filename="drug_celltype_similarity_all_met
 if __name__ == "__main__":
     RESULTS_DIR = "results/"
     OUT_DIR = "Pan_cancer_outputs/"
-    IND2PRO_TSV = os.path.join("Pan_cancer", "2_indication_to_protein_converted.tsv")
+    IND2PRO_TSV = os.path.join("Pan_cancer", "2_cellgroup_to_protein_converted.tsv")
     DRUG2PRO_TSV = os.path.join("data", "1_drug_to_protein.tsv")
 
     print("Loading diffusion profiles...")
-    diffusion_profiles, drugs, indications = load_diffusion_profiles(RESULTS_DIR)
-    print(f"Found drugs={len(drugs)}, cell types={len(indications)}")
+    diffusion_profiles, drugs, cellgroups = load_diffusion_profiles(RESULTS_DIR)
+    print(f"Found drugs={len(drugs)}, cell types={len(cellgroups)}")
 
     print("Loading node2idx...")
     node2idx = load_node2idx(RESULTS_DIR)
@@ -269,7 +269,7 @@ if __name__ == "__main__":
 
     print("Calculating all metrics...")
     results = calculate_all_metrics(
-        diffusion_profiles, drugs, indications,
+        diffusion_profiles, drugs, cellgroups,
         drug2targets_idx, cell2seeds_idx,
         use_spearman=True
     )

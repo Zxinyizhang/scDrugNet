@@ -10,7 +10,7 @@ AML = Path('AML')
 TARGET_PATH = Path('data/1_drug_to_protein.tsv')
 EXPR_PATH = AML / 'target_expression_fraction.csv'
 COMM_PATH = AML / 'cellchat_long_format.csv'
-IND_MAP = AML / '2_indication_to_protein_converted.tsv'
+IND_MAP = AML / '2_cellgroup_to_protein_converted.tsv'
 OUT = Path('AML_outputs/final')
 
 TUMOR = [f'C{i}' for i in range(7, 13)]
@@ -36,7 +36,7 @@ def numeric(df, column, low, high=np.inf, allow_missing=False):
         raise ValueError(f'Invalid values in {column}; expected [{low}, {high}]')
 
 
-def tme_weights(indications):
+def tme_weights(cellgroups):
     mapping = read(IND_MAP, ['node_1', 'node_1_name'], '\t').drop_duplicates()
     comm = read(COMM_PATH, ['Sender', 'Target', 'weight'])
     malignant_ids = set(TUMOR) | EXCLUDED_IND
@@ -49,27 +49,27 @@ def tme_weights(indications):
     rows = []
     for name, weight in w.items():
         ids = mapping.loc[(mapping.node_1_name == name) &
-                          mapping.node_1.isin(indications) &
+                          mapping.node_1.isin(cellgroups) &
                           ~mapping.node_1.isin(malignant_ids), 'node_1'].unique()
         if len(ids) != 1:
-            raise ValueError(f'TME sender {name!r}: expected one indication ID, got {list(ids)}. Check the mapping TSV.')
+            raise ValueError(f'TME sender {name!r}: expected one cellgroup ID, got {list(ids)}. Check the mapping TSV.')
         rows.append((ids[0], name, weight))
-    weights = pd.DataFrame(rows, columns=['Indication', 'Celltype', 'Weight'])
-    if weights.empty or weights.Indication.duplicated().any():
-        raise ValueError('No valid TME weights, or multiple senders map to one indication.')
+    weights = pd.DataFrame(rows, columns=['Cellgroup', 'Celltype', 'Weight'])
+    if weights.empty or weights.Cellgroup.duplicated().any():
+        raise ValueError('No valid TME weights, or multiple senders map to one cellgroup.')
     weights.Weight /= weights.Weight.sum()
     return weights
 
 
 def aggregate(df, keys, tumor, weights):
-    # Strictly require each evaluated indication; never fill missing cosine with 0.
-    cols = tumor + weights.Indication.tolist()
-    df = df[df.Indication.isin(cols)]
-    wide = df.pivot(index=keys, columns='Indication', values='Cosine').reindex(columns=cols)
+    # Strictly require each evaluated cellgroup; never fill missing cosine with 0.
+    cols = tumor + weights.Cellgroup.tolist()
+    df = df[df.Cellgroup.isin(cols)]
+    wide = df.pivot(index=keys, columns='Cellgroup', values='Cosine').reindex(columns=cols)
     if wide.isna().any().any():
         raise ValueError('Missing cosine values for one or more drug/group combinations.')
     return pd.DataFrame({'Tumor': wide[tumor].mean(axis=1),
-                         'TME': wide[weights.Indication.tolist()] @ weights.Weight.to_numpy()},
+                         'TME': wide[weights.Cellgroup.tolist()] @ weights.Weight.to_numpy()},
                         index=wide.index)
 
 
@@ -134,11 +134,11 @@ def main():
     mapping = read(paths[0], ['Drug', 'Drug_ID', 'Drug_name']).set_index('Drug')
     if not mapping.index.is_unique or mapping.Drug_ID.isna().any() or not (mapping.index == mapping.Drug_ID).all():
         raise ValueError('Expected unique original node IDs in Drug and Drug_ID')
-    real = read(paths[1], ['Drug', 'Indication', 'Cosine'])
+    real = read(paths[1], ['Drug', 'Cellgroup', 'Cosine'])
     numeric(real, 'Cosine', -1.00000001, 1.00000001)
     if set(real.Drug) != set(mapping.index):
         raise ValueError('Observed drug IDs do not match drug_mapping.csv')
-    weights = tme_weights(set(real.Indication))
+    weights = tme_weights(set(real.Cellgroup))
     obs = aggregate(real, ['Drug'], TUMOR, weights)
     if set(obs.index) != set(mapping.index):
         raise ValueError('Missing observed scores for some drugs')
@@ -152,7 +152,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     weights.to_csv(OUT/'tme_weights.csv', index=False)
     scores.reset_index().to_csv(OUT/'network_scores.csv', index=False)
-    print('[GROUPS]', TUMOR, weights.Indication.tolist(), 'excluded C1')
+    print('[GROUPS]', TUMOR, weights.Cellgroup.tolist(), 'excluded C1')
     print('[EXPRESSION]', scores.Expression_status.value_counts().to_dict())
     print('[DONE]', OUT/'network_scores.csv')
 
