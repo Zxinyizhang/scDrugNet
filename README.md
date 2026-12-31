@@ -6,7 +6,7 @@ scDrugNet uses network diffusion to link drug targets with cancer cell programs 
 
 Python 3 with NumPy, pandas, SciPy, NetworkX and scikit-learn. Python 3.9, NetworkX 2.6.3 and SciPy 1.7.1 are suggested starting versions.
 
-## Pan-cancer analysis
+## Cell line analysis
 
 Run from the repository root in a fresh output directory setup.
 
