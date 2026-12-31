@@ -1,0 +1,199 @@
+node_1	node_2	node_1_type	node_2_type	node_1_name	node_2_name
+C1	3501	indication	protein	Malignant cells	IGHG2
+C1	9235	indication	protein	Malignant cells	IL32
+C1	608	indication	protein	Malignant cells	TNFRSF17
+C1	3048	indication	protein	Malignant cells	HBG2
+C1	212	indication	protein	Malignant cells	ALAS2
+C1	3040	indication	protein	Malignant cells	HBA2
+C1	917	indication	protein	Malignant cells	CD3G
+C1	3039	indication	protein	Malignant cells	HBA1
+C1	2993	indication	protein	Malignant cells	GYPA
+C1	126306	indication	protein	Malignant cells	JSRP1
+C1	3824	indication	protein	Malignant cells	KLRD1
+C1	3001	indication	protein	Malignant cells	GZMA
+C1	56961	indication	protein	Malignant cells	SHD
+C1	51327	indication	protein	Malignant cells	AHSP
+C1	3539	indication	protein	Malignant cells	IGLC3
+C1	10874	indication	protein	Malignant cells	NMU
+C1	3043	indication	protein	Malignant cells	HBB
+C10	4495	indication	protein	patient22	MT1G
+C10	5740	indication	protein	patient22	PTGIS
+C10	84858	indication	protein	patient22	ZNF503
+C10	5168	indication	protein	patient22	ENPP2
+C10	9099	indication	protein	patient22	USP2
+C10	29968	indication	protein	patient22	PSAT1
+C10	7380	indication	protein	patient22	UPK3A
+C10	51280	indication	protein	patient22	GOLM1
+C10	648791	indication	protein	patient22	PPP1R3G
+C10	51083	indication	protein	patient22	GAL
+C10	116729	indication	protein	patient22	PPP1R27
+C10	11135	indication	protein	patient22	CDC42EP1
+C10	253650	indication	protein	patient22	ANKRD18A
+C10	9638	indication	protein	patient22	FEZ1
+C10	445	indication	protein	patient22	ASS1
+C10	4608	indication	protein	patient22	MYBPH
+C10	8825	indication	protein	patient22	LIN7A
+C11	23138	indication	protein	patient20	N4BP3
+C11	6004	indication	protein	patient20	RGS16
+C11	129807	indication	protein	patient20	NEU4
+C11	5154	indication	protein	patient20	PDGFA
+C11	6385	indication	protein	patient20	SDC4
+C11	3656	indication	protein	patient20	IRAK2
+C11	7127	indication	protein	patient20	TNFAIP2
+C11	1889	indication	protein	patient20	ECE1
+C11	4071	indication	protein	patient20	TM4SF1
+C11	7124	indication	protein	patient20	TNF
+C11	4072	indication	protein	patient20	EPCAM
+C11	1850	indication	protein	patient20	DUSP8
+C11	3576	indication	protein	patient20	CXCL8
+C11	4088	indication	protein	patient20	SMAD3
+C11	51733	indication	protein	patient20	UPB1
+C11	7293	indication	protein	patient20	TNFRSF4
+C11	4791	indication	protein	patient20	NFKB2
+C11	26051	indication	protein	patient20	PPP1R16B
+C11	8870	indication	protein	patient20	IER3
+C11	1824	indication	protein	patient20	DSC2
+C12	50804	indication	protein	patient21	MYEF2
+C12	930	indication	protein	patient21	CD19
+C12	116448	indication	protein	patient21	OLIG1
+C12	100128252	indication	protein	patient21	ZNF667-AS1
+C12	915	indication	protein	patient21	CD3D
+C12	7535	indication	protein	patient21	ZAP70
+C12	1466	indication	protein	patient21	CSRP2
+C12	201181	indication	protein	patient21	ZNF385C
+C12	10223	indication	protein	patient21	GPA33
+C12	27306	indication	protein	patient21	HPGDS
+C12	56961	indication	protein	patient21	SHD
+C12	57575	indication	protein	patient21	PCDH10
+C12	10720	indication	protein	patient21	UGT2B11
+C12	7200	indication	protein	patient21	TRH
+C12	126259	indication	protein	patient21	TMIGD2
+C12	283229	indication	protein	patient21	CRACR2B
+C2	759	indication	protein	Erythrocytes	CA1
+C2	10874	indication	protein	Erythrocytes	NMU
+C2	51327	indication	protein	Erythrocytes	AHSP
+C2	2993	indication	protein	Erythrocytes	GYPA
+C2	5313	indication	protein	Erythrocytes	PKLR
+C2	3048	indication	protein	Erythrocytes	HBG2
+C2	3043	indication	protein	Erythrocytes	HBB
+C2	212	indication	protein	Erythrocytes	ALAS2
+C2	3039	indication	protein	Erythrocytes	HBA1
+C2	439996	indication	protein	Erythrocytes	IFIT1B
+C2	6521	indication	protein	Erythrocytes	SLC4A1
+C2	2038	indication	protein	Erythrocytes	EPB42
+C2	8991	indication	protein	Erythrocytes	SELENBP1
+C2	55220	indication	protein	Erythrocytes	KLHDC8A
+C2	3040	indication	protein	Erythrocytes	HBA2
+C3	6279	indication	protein	NK cells	S100A8
+C3	5168	indication	protein	NK cells	ENPP2
+C3	9437	indication	protein	NK cells	NCR1
+C3	351	indication	protein	NK cells	APP
+C3	10578	indication	protein	NK cells	GNLY
+C3	3811	indication	protein	NK cells	KIR3DL1
+C3	51348	indication	protein	NK cells	KLRF1
+C3	3821	indication	protein	NK cells	KLRC1
+C3	3002	indication	protein	NK cells	GZMB
+C3	3802	indication	protein	NK cells	KIR2DL1
+C3	64499	indication	protein	NK cells	TPSB2
+C3	9172	indication	protein	NK cells	MYOM2
+C3	53637	indication	protein	NK cells	S1PR5
+C3	3804	indication	protein	NK cells	KIR2DL3
+C3	201181	indication	protein	NK cells	ZNF385C
+C3	83888	indication	protein	NK cells	FGFBP2
+C3	28959	indication	protein	NK cells	TMEM176B
+C3	7127	indication	protein	NK cells	TNFAIP2
+C4	84858	indication	protein	CD8+ T cells	ZNF503
+C4	116729	indication	protein	CD8+ T cells	PPP1R27
+C4	7127	indication	protein	CD8+ T cells	TNFAIP2
+C4	56961	indication	protein	CD8+ T cells	SHD
+C4	201181	indication	protein	CD8+ T cells	ZNF385C
+C4	2219	indication	protein	CD8+ T cells	FCN1
+C4	5328	indication	protein	CD8+ T cells	PLAU
+C4	6708	indication	protein	CD8+ T cells	SPTA1
+C4	11006	indication	protein	CD8+ T cells	LILRB4
+C4	91937	indication	protein	CD8+ T cells	TIMD4
+C4	7412	indication	protein	CD8+ T cells	VCAM1
+C4	64499	indication	protein	CD8+ T cells	TPSB2
+C4	7200	indication	protein	CD8+ T cells	TRH
+C4	3003	indication	protein	CD8+ T cells	GZMK
+C4	23532	indication	protein	CD8+ T cells	PRAME
+C4	3176	indication	protein	CD8+ T cells	HNMT
+C5	28439	indication	protein	B cells	IGHV3-30
+C5	28834	indication	protein	B cells	IGLC7
+C5	28908	indication	protein	B cells	IGKV4-1
+C5	3494	indication	protein	B cells	IGHA2
+C5	28442	indication	protein	B cells	IGHV3-23
+C5	3514	indication	protein	B cells	IGKC
+C5	608	indication	protein	B cells	TNFRSF17
+C5	3503	indication	protein	B cells	IGHG4
+C5	126306	indication	protein	B cells	JSRP1
+C5	6382	indication	protein	B cells	SDC1
+C5	28299	indication	protein	B cells	IGKV1-5
+C5	83416	indication	protein	B cells	FCRL5
+C5	28815	indication	protein	B cells	IGLV2-14
+C5	3501	indication	protein	B cells	IGHG2
+C6	10661	indication	protein	CD4+ T cells	KLF1
+C6	54504	indication	protein	CD4+ T cells	CPVL
+C6	126364	indication	protein	CD4+ T cells	LRRC25
+C6	54674	indication	protein	CD4+ T cells	LRRN3
+C6	54210	indication	protein	CD4+ T cells	TREM1
+C6	122953	indication	protein	CD4+ T cells	JDP2
+C6	4082	indication	protein	CD4+ T cells	MARCKS
+C6	84858	indication	protein	CD4+ T cells	ZNF503
+C6	6279	indication	protein	CD4+ T cells	S100A8
+C6	129807	indication	protein	CD4+ T cells	NEU4
+C6	128553	indication	protein	CD4+ T cells	TSHZ2
+C6	7177	indication	protein	CD4+ T cells	TPSAB1
+C6	2219	indication	protein	CD4+ T cells	FCN1
+C6	7127	indication	protein	CD4+ T cells	TNFAIP2
+C6	5328	indication	protein	CD4+ T cells	PLAU
+C6	58475	indication	protein	CD4+ T cells	MS4A7
+C7	2791	indication	protein	patient4	GNG11
+C7	6446	indication	protein	patient4	SGK1
+C7	23176	indication	protein	patient4	SEPT8
+C7	4094	indication	protein	patient4	MAF
+C7	57476	indication	protein	patient4	GRAMD1B
+C7	8349	indication	protein	patient4	HIST2H2BE
+C7	2308	indication	protein	patient4	FOXO1
+C7	2162	indication	protein	patient4	F13A1
+C7	11031	indication	protein	patient4	RAB31
+C7	8970	indication	protein	patient4	HIST1H2BJ
+C7	55740	indication	protein	patient4	ENAH
+C7	3005	indication	protein	patient4	H1F0
+C7	59350	indication	protein	patient4	RXFP1
+C7	9576	indication	protein	patient4	SPAG6
+C7	256646	indication	protein	patient4	NUTM1
+C7	3162	indication	protein	patient4	HMOX1
+C8	3219	indication	protein	patient5	HOXB9
+C8	3218	indication	protein	patient5	HOXB8
+C8	8842	indication	protein	patient5	PROM1
+C8	3502	indication	protein	patient5	IGHG3
+C8	3500	indication	protein	patient5	IGHG1
+C8	25925	indication	protein	patient5	ZNF521
+C8	3538	indication	protein	patient5	IGLC2
+C8	10418	indication	protein	patient5	SPON1
+C8	10267	indication	protein	patient5	RAMP1
+C8	3539	indication	protein	patient5	IGLC3
+C8	759	indication	protein	patient5	CA1
+C8	79750	indication	protein	patient5	ZNF385D
+C8	374	indication	protein	patient5	AREG
+C8	3503	indication	protein	patient5	IGHG4
+C8	3514	indication	protein	patient5	IGKC
+C8	22806	indication	protein	patient5	IKZF3
+C8	246777	indication	protein	patient5	SPESP1
+C9	80775	indication	protein	patient17	TMEM177
+C9	26289	indication	protein	patient17	AK5
+C9	6346	indication	protein	patient17	CCL1
+C9	474384	indication	protein	patient17	F8A3
+C9	25825	indication	protein	patient17	BACE2
+C9	285	indication	protein	patient17	ANGPT2
+C9	89796	indication	protein	patient17	NAV1
+C9	80832	indication	protein	patient17	APOL4
+C9	4628	indication	protein	patient17	MYH10
+C9	29760	indication	protein	patient17	BLNK
+C9	26240	indication	protein	patient17	FAM50B
+C9	79626	indication	protein	patient17	TNFAIP8L2
+C9	199777	indication	protein	patient17	ZNF626
+C9	5152	indication	protein	patient17	PDE9A
+C9	4188	indication	protein	patient17	MDFI
+C9	9808	indication	protein	patient17	KIAA0087

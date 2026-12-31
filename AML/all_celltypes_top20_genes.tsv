@@ -1,0 +1,199 @@
+gene	cell_type
+IGHG2	Malignant cells
+NMU	Malignant cells
+IGLC3	Malignant cells
+AHSP	Malignant cells
+SHD	Malignant cells
+GZMA	Malignant cells
+KLRD1	Malignant cells
+JSRP1	Malignant cells
+HBB	Malignant cells
+HBA1	Malignant cells
+CD3G	Malignant cells
+HBA2	Malignant cells
+GYPA	Malignant cells
+ALAS2	Malignant cells
+HBG2	Malignant cells
+TNFRSF17	Malignant cells
+IL32	Malignant cells
+NMU	Erythrocytes
+AHSP	Erythrocytes
+GYPA	Erythrocytes
+PKLR	Erythrocytes
+HBG2	Erythrocytes
+HBB	Erythrocytes
+ALAS2	Erythrocytes
+IFIT1B	Erythrocytes
+HBA1	Erythrocytes
+HBA2	Erythrocytes
+SLC4A1	Erythrocytes
+EPB42	Erythrocytes
+CA1	Erythrocytes
+SELENBP1	Erythrocytes
+KLHDC8A	Erythrocytes
+NCR1	NK cells
+GNLY	NK cells
+KIR3DL1	NK cells
+KLRC1	NK cells
+KIR2DL3	NK cells
+ENPP2	NK cells
+APP	NK cells
+KLRF1	NK cells
+S100A8	NK cells
+GZMB	NK cells
+TPSB2	NK cells
+KIR2DL1	NK cells
+TMEM176B	NK cells
+FGFBP2	NK cells
+ZNF385C	NK cells
+TNFAIP2	NK cells
+S1PR5	NK cells
+MYOM2	NK cells
+TPSB2	CD8+ T cells
+VCAM1	CD8+ T cells
+TIMD4	CD8+ T cells
+LILRB4	CD8+ T cells
+GZMK	CD8+ T cells
+SPTA1	CD8+ T cells
+PLAU	CD8+ T cells
+TRH	CD8+ T cells
+FCN1	CD8+ T cells
+ZNF385C	CD8+ T cells
+SHD	CD8+ T cells
+TNFAIP2	CD8+ T cells
+PPP1R27	CD8+ T cells
+ZNF503	CD8+ T cells
+PRAME	CD8+ T cells
+HNMT	CD8+ T cells
+IGLC7	B cells
+IGKV4-1	B cells
+IGHV3-30	B cells
+IGLV2-14	B cells
+IGHG2	B cells
+IGHA2	B cells
+IGHV3-23	B cells
+IGKC	B cells
+TNFRSF17	B cells
+IGHG4	B cells
+JSRP1	B cells
+SDC1	B cells
+IGKV1-5	B cells
+FCRL5	B cells
+TPSAB1	CD4+ T cells
+FCN1	CD4+ T cells
+ZNF503	CD4+ T cells
+MARCKS	CD4+ T cells
+TNFAIP2	CD4+ T cells
+TSHZ2	CD4+ T cells
+NEU4	CD4+ T cells
+S100A8	CD4+ T cells
+PLAU	CD4+ T cells
+MS4A7	CD4+ T cells
+JDP2	CD4+ T cells
+TREM1	CD4+ T cells
+LRRN3	CD4+ T cells
+LRRC25	CD4+ T cells
+CPVL	CD4+ T cells
+KLF1	CD4+ T cells
+NUTM1	patient4
+SPAG6	patient4
+GNG11	patient4
+RXFP1	patient4
+H1F0	patient4
+ENAH	patient4
+HIST1H2BJ	patient4
+HMOX1	patient4
+F13A1	patient4
+FOXO1	patient4
+RAB31	patient4
+GRAMD1B	patient4
+MAF	patient4
+SEPT8	patient4
+HIST2H2BE	patient4
+SGK1	patient4
+IGHG4	patient5
+HOXB9	patient5
+HOXB8	patient5
+PROM1	patient5
+IGHG3	patient5
+IGHG1	patient5
+ZNF521	patient5
+SPON1	patient5
+IGLC2	patient5
+IKZF3	patient5
+RAMP1	patient5
+IGLC3	patient5
+CA1	patient5
+ZNF385D	patient5
+AREG	patient5
+SPESP1	patient5
+IGKC	patient5
+AK5	patient17
+CCL1	patient17
+F8A3	patient17
+BACE2	patient17
+KIAA0087	patient17
+ANGPT2	patient17
+NAV1	patient17
+APOL4	patient17
+MYH10	patient17
+BLNK	patient17
+FAM50B	patient17
+TNFAIP8L2	patient17
+ZNF626	patient17
+PDE9A	patient17
+TMEM177	patient17
+MDFI	patient17
+PTGIS	patient22
+MYBPH	patient22
+ASS1	patient22
+FEZ1	patient22
+PPP1R3G	patient22
+ANKRD18A	patient22
+CDC42EP1	patient22
+PPP1R27	patient22
+GAL	patient22
+LIN7A	patient22
+GOLM1	patient22
+MT1G	patient22
+UPK3A	patient22
+PSAT1	patient22
+USP2	patient22
+ENPP2	patient22
+ZNF503	patient22
+RGS16	patient20
+NEU4	patient20
+PDGFA	patient20
+SDC4	patient20
+IRAK2	patient20
+TNFAIP2	patient20
+N4BP3	patient20
+ECE1	patient20
+EPCAM	patient20
+TNF	patient20
+IER3	patient20
+PPP1R16B	patient20
+NFKB2	patient20
+TNFRSF4	patient20
+DSC2	patient20
+SMAD3	patient20
+TM4SF1	patient20
+CXCL8	patient20
+UPB1	patient20
+DUSP8	patient20
+UGT2B11	patient21
+PCDH10	patient21
+CSRP2	patient21
+SHD	patient21
+HPGDS	patient21
+GPA33	patient21
+ZNF385C	patient21
+TRH	patient21
+ZAP70	patient21
+MYEF2	patient21
+CD3D	patient21
+ZNF667-AS1	patient21
+OLIG1	patient21
+CD19	patient21
+TMIGD2	patient21
+CRACR2B	patient21

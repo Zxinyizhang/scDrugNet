@@ -1,0 +1,41 @@
+Drug,inhibitor,Evidence_type,Evidence_source,Median_AUC,N_patients,AUC_rank_common,Reference_sensitive,Min_test_conc,Max_test_conc,Match_status
+DB06603,Panobinostat,identity,,71.851348351168,299.0,1.0,True,0.0137,10.0,matched
+DB08911,Trametinib (GSK1120212),identity,,121.61346199474,531.0,2.0,True,0.0137,10.0,matched
+DB08901,Ponatinib (AP24534),identity,,134.983269119338,334.0,3.0,True,0.0013699999544769,1.0,matched
+DB12141,Gilteritinib,identity,,138.788098711102,291.0,4.0,True,0.0137,10.0,matched
+DB00188,Bortezomib (Velcade),identity,,153.734285041822,505.0,5.0,True,0.0137,10.0,matched
+DB11581,Venetoclax,identity,,159.08917527632175,390.0,6.0,True,0.0137,10.0,matched
+DB09078,Lenvatinib,identity,,165.999427032273,362.0,7.0,True,0.0137,10.0,matched
+DB08916,Afatinib (BIBW-2992),identity,,167.91120771254998,500.0,8.0,True,0.0137,10.0,matched
+DB00877,Rapamycin,identity,,169.3218351521565,500.0,9.0,False,0.0137,10.0,manual
+DB01074,Perhexiline maleate,identity,,171.323412799147,41.0,10.0,False,0.0137000000104308,10.0,manual
+DB08875,Cabozantinib,identity,,173.08519408227,486.0,11.0,False,0.0137,10.0,matched
+DB01254,Dasatinib,identity,,175.164659338652,537.0,12.0,False,0.0013699999544769,1.0,matched
+DB09079,Vargetef,identity,,180.545500992442,493.0,13.0,False,0.0137,10.0,manual
+DB08896,Regorafenib (BAY 73-4506),identity,,183.98781798904548,486.0,14.0,False,0.0137,10.0,matched
+DB00398,Sorafenib,identity,,194.460330760977,537.0,15.0,False,0.0137,10.0,matched
+DB09054,Idelalisib,identity,,195.869822487541,489.0,16.0,False,0.0137,10.0,matched
+DB06626,Axitinib (AG-013736),identity,,196.0971364433185,512.0,17.0,False,0.0137,10.0,matched
+DB00987,Cytarabine,identity,,196.67561740976,342.0,18.0,False,0.0137,10.0,matched
+DB09053,Ibrutinib (PCI-32765),identity,,199.747729626681,478.0,19.0,False,0.0137,10.0,matched
+DB01268,Sunitinib,identity,,202.0688178113105,538.0,20.0,False,0.0013699999544769,1.0,matched
+DB01590,Everolimus,identity,,202.644277060473,3.0,21.0,False,0.0137,10.0,matched
+DB06616,Bosutinib (SKI-606),identity,,209.59235296867752,493.0,22.0,False,0.0137,10.0,matched
+DB12010,R406,active_metabolite,https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=21149cc3-049b-43e2-b141-c9499160556c,210.765809608105,7.0,23.0,False,0.0137000000104308,10.0,active_metabolite
+DB06589,Pazopanib (GW786034),identity,,216.57479580520948,507.0,24.0,False,0.0137,10.0,matched
+DB08895,Tofacitinib (CP-690550),identity,,220.696789509806,497.0,25.0,False,0.0137,10.0,matched
+DB00530,Erlotinib,identity,,226.222852775376,522.0,26.0,False,0.0137,10.0,matched
+DB05294,Vandetanib (ZD6474),identity,,227.871701649376,519.0,27.0,False,0.0137,10.0,matched
+DB06999,PLX-4720,identity,,228.492715889678,110.0,28.0,False,0.0137,10.0,matched
+DB08877,Ruxolitinib (INCB018424),identity,,229.7197756422455,498.0,29.0,False,0.0137,10.0,matched
+DB04868,Nilotinib,identity,,231.485176333417,513.0,30.0,False,0.0137,10.0,matched
+DB00227,Lovastatin,identity,,233.17920675069848,146.0,31.0,False,0.0137000000104308,10.0,matched
+DB00243,Ranolazine,identity,,233.638121651644,47.0,32.0,False,0.0137000000104308,10.0,matched
+DB00619,Imatinib,identity,,234.13570147172248,552.0,33.0,False,0.0137,10.0,matched
+DB00317,Gefitinib,identity,,237.942856735024,507.0,34.0,False,0.0137,10.0,matched
+DB00928,Azacytidine,identity,,240.950778100825,388.0,35.0,False,0.0137,10.0,manual
+DB08881,Vemurafenib (PLX-4032),identity,,252.176167676339,378.0,36.0,False,0.0137,10.0,matched
+DB00480,Lenalidomide,identity,,253.99897015921448,278.0,37.0,False,0.0137000000104308,10.0,matched
+DB00331,Metformin,identity,,266.334219113316,45.0,38.0,False,0.0137000000104308,10.0,matched
+DB09074,Olaparib,identity,,275.34499336619,153.0,39.0,False,0.0137000000104308,10.0,matched
+DB08828,Vismodegib (GDC-0449),identity,,283.931125150834,495.0,40.0,False,0.0137,10.0,matched
