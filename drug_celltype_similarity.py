@@ -40,11 +40,6 @@ def load_node2idx(results_dir="results/"):
     return node2idx
 
 def map_node_to_idx(node, node2idx):
-    """
-    node_2 在你的 tsv 里是数字ID（如 4332、6283）。
-    而 graph/node2idx 的 key 可能是 int 或 str。
-    这里做一个稳健映射。
-    """
     if node in node2idx:
         return node2idx[node]
 
@@ -254,8 +249,8 @@ def save_results(results, output_dir, filename="drug_celltype_similarity_all_met
 # -----------------------------
 if __name__ == "__main__":
     RESULTS_DIR = "results/"
-    OUT_DIR = "AML_outputs/" #下面一行记得改
-    IND2PRO_TSV = os.path.join("AML", "2_indication_to_protein_converted.tsv")
+    OUT_DIR = "Pan_cancer_outputs/"
+    IND2PRO_TSV = os.path.join("Pan_cancer", "2_indication_to_protein_converted.tsv")
     DRUG2PRO_TSV = os.path.join("data", "1_drug_to_protein.tsv")
 
     print("Loading diffusion profiles...")
@@ -272,10 +267,6 @@ if __name__ == "__main__":
     print("Building drug targets from TSV...")
     drug2targets_idx = build_drug_targets_from_tsv(DRUG2PRO_TSV, node2idx)
 
-    # 可选：快速 sanity print
-    # print("Example C1 seeds idx n=", len(cell2seeds_idx.get("C1", [])))
-    # print("Example DB08910 targets idx n=", len(drug2targets_idx.get("DB08910", [])))
-
     print("Calculating all metrics...")
     results = calculate_all_metrics(
         diffusion_profiles, drugs, indications,
@@ -285,32 +276,3 @@ if __name__ == "__main__":
 
     print("Saving results...")
     df = save_results(results, OUT_DIR, filename="2drug_patient_similarity_all_metrics.csv")
-    # print("Calculating all metrics...")
-    # target_cell = "C0026764"
-    # indications = [c for c in indications if c == target_cell]
-    # if not indications:
-    #     raise ValueError(f"{target_cell} not found in diffusion profiles!")
-
-    # results = calculate_all_metrics(
-    #     diffusion_profiles, drugs, indications,
-    #     drug2targets_idx, cell2seeds_idx,
-    #     use_spearman=True
-    # )
-
-    # print("Saving results...")
-    # df = save_results(results, OUT_DIR, filename="C0026764_vs_all_drugs_all_metrics.csv")
-    
-    # # 额外：为你快速生成 Pomalidomide 的排序表（如果存在）
-    # if "DB08910" in df["Drug"].unique():
-    #     sub = df[df["Drug"] == "DB08910"].copy()
-    #     # 一个简单综合分（你可调整权重）
-    #     sub["Score_simple"] = (
-    #         sub["Cosine"].fillna(0) +
-    #         sub["Pearson"].fillna(0) +
-    #         sub["Spearman"].fillna(0) +
-    #         sub["P_sym"].fillna(0)
-    #     )
-    #     sub = sub.sort_values("Score_simple", ascending=False)
-    #     pom_path = os.path.join(OUT_DIR, "DB08910_rank_by_simple_score.csv")
-    #     sub.to_csv(pom_path, index=False)
-    #     print(f"Saved Pomalidomide ranking: {pom_path}")
