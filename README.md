@@ -31,4 +31,4 @@ Results are written to `AML_outputs/final/`.
 
 - `data/`, `msi/` and `diffusion_profiles.py` contain the network inputs and diffusion implementation.
 - `Pan_cancer/` and `AML/` contain dataset-specific mappings and reference inputs.
-- `drug_celltype_similarity.py`, `aml_network_scoring.py` and `aml_directional_scoring.py` perform similarity analysis and prioritization.
+- `drug_celltype_similarity.py`, `aml_network_scoring.py` and `aml_drug_prioritization.py` perform similarity analysis and prioritization.
