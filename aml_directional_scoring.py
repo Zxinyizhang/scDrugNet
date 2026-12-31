@@ -14,8 +14,6 @@ MODEL = Path('AML/Model.csv')
 CRISPR = Path('AML/CRISPRGeneEffect.csv')
 OUT = Path('AML_outputs/final/directional')
 BEATAML = Path('AML/beataml_reference.csv')
-# Optional, manually verified Drug_ID,STRUCT_ID mappings (not based on AUC).
-ALIASES = Path('AML/drugcentral_verified_ids.csv')
 GROUPS = ['C%d' % i for i in range(7, 13)]
 EXPR_MIN = 0.10
 DEPENDENCY_CUTOFF = -0.5
@@ -44,13 +42,6 @@ def load_moa(scores, targets):
     m['STRUCT_ID'] = m.STRUCT_ID.str.strip()
     lookup = m.groupby('key').STRUCT_ID.agg(set).to_dict()
     manual = {}
-    if ALIASES.is_file():
-        a = pd.read_csv(ALIASES, dtype=str)
-        if a.Drug_ID.duplicated().any():
-            raise ValueError('Duplicate IDs in verified alias file')
-        manual = dict(zip(a.Drug_ID, a.STRUCT_ID))
-        if not set(manual.values()).issubset(set(m.STRUCT_ID)):
-            raise ValueError('Unknown DrugCentral STRUCT_ID in alias file')
     rows = []
     for r in scores[['Drug', 'Drug_name']].itertuples(index=False):
         hits = lookup.get(namekey(r.Drug_name), set()) | lookup.get(namekey(r.Drug), set())
