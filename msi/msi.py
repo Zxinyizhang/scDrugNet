@@ -28,7 +28,7 @@ BIOLOGICAL_FUNCTION_BIOLOGICAL_FUNCTION = "biological_function-biological_functi
 class MSI():
 	def __init__(self, nodes = [DRUG, INDICATION, PROTEIN, BIOLOGICAL_FUNCTION], edges = [DRUG_PROTEIN, INDICATION_PROTEIN, PROTEIN_PROTEIN, PROTEIN_BIOLOGICAL_FUNCTION, BIOLOGICAL_FUNCTION_BIOLOGICAL_FUNCTION], 
 	drug2protein_file_path = "data/1_drug_to_protein.tsv", drug2protein_directed = False, 
-	indication2protein_file_path = "AML/2_indication_to_protein_converted.tsv", indication2protein_directed = False, protein2protein_file_path = "data/3_protein_to_protein.tsv", 
+	indication2protein_file_path = "Pan_cancer/2_indication_to_protein_converted.tsv", indication2protein_directed = False, protein2protein_file_path = "data/3_protein_to_protein.tsv", 
 	protein2protein_directed = False, protein2biological_function_file_path = "data/4_protein_to_biological_function.tsv", protein2biological_function_directed = False, 
 	biological_function2biological_function_file_path = "data/5_biological_function_to_biological_function.tsv", biological_function2biological_function_directed = True):
 		# Parameters
